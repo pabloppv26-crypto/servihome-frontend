@@ -11,7 +11,7 @@ import { useState } from "react";
 export default function Page() {
   const params = useParams();
   const { categorySlug } = params;
-  const { result, loading }: ResponseType = useGetCategoryProduct(categorySlug);
+  const { result, loading }: ResponseType = useGetCategoryProduct(categorySlug as string);
   const [filterMunicipality, setFilterMunicipality] = useState("");
 
   const filteredProducts =
