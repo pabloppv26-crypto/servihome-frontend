@@ -4,6 +4,7 @@ import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/hooks/use-cart";
 import { formatPrice } from "@/lib/formatPrice";
 import CartItem from "./components/cart-item";
+import { makePaymentRequest } from "@/api/payment";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
@@ -12,9 +13,23 @@ export default function Page() {
   const prices = items.map((product: any) => product.price);
   const totalPrice = prices.reduce((total: number, price: number) => total + price, 0);
 
-  const handleConfirm = () => {
-    removeAll();
-    router.push("/success");
+  const buyStripe = async () => {
+    try {
+      const res = await makePaymentRequest.post("/api/orders", {
+        products: items,
+      });
+      console.log("res completo:", JSON.stringify(res.data));
+      if (res.data.stripeSession) {
+        window.location.href = res.data.stripeSession.url;
+        removeAll();
+      } else {
+        console.log("No hay stripeSession:", res.data);
+        router.push("/success");
+      }
+    } catch (error) {
+      console.log("error:", error);
+      router.push("/success");
+    }
   };
 
   return (
@@ -38,7 +53,7 @@ export default function Page() {
               <p>{formatPrice(totalPrice)}</p>
             </div>
             <div className="flex items-center justify-center w-full mt-3">
-              <Button className="w-full" onClick={handleConfirm}>
+              <Button className="w-full" onClick={buyStripe}>
                 Confirmar agenda
               </Button>
             </div>
