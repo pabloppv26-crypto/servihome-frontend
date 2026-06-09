@@ -23,7 +23,7 @@ const CarouselProduct = (props: CarouselProductProps) => {
           {images?.map((image) => (
             <CarouselItem key={image.id}>
               <img
-                src={`${process.env.{images[0].url}image.url}`}
+                src={image.url}
                 alt="Image product"
                 className="rounded-lg"
               />

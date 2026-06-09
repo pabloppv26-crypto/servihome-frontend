@@ -35,7 +35,7 @@ const ProductCard = (props: ProductCardProps) => {
           {product.images?.map((image: any) => (
             <CarouselItem key={image.id} className="group">
               <img
-                src={`${process.env.{images[0].url}image.url}`}
+                src={image.url}
                 alt={product.serviceName}
                 className="rounded-xl"
               />

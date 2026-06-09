@@ -24,7 +24,7 @@ const ChooseCategory = () => {
             >
               {category.mainimage?.url && (
                 <img
-                  src={`${process.env.{images[0].url}category.mainimage.url}`}
+                  src={category.mainimage.url}
                   alt={category.categoryName}
                   className="max-w-[270px] transition duration-300 ease-in-out rounded-lg hover:scale-110"
                 />

@@ -42,7 +42,7 @@ const FeaturedProducts = () => {
                       <CardContent className="relative flex items-center justify-center px-6 py-2">
                         {images?.length > 0 && (
                           <img
-                            src={`${process.env.{images[0].url}images[0].url}`}
+                            src={images[0].url}
                             alt={serviceName}
                           />
                         )}
