@@ -10,7 +10,7 @@ const BannerProduct = () => {
                 <p className="my-2 text-lg">Calidad y confianza en cada servicio</p>
                 <Link href="/shop" className={buttonVariants()}>Ver servicios</Link>
             </div>
-            <div className="h-[350px] bg-cover lg:h-[600px] bg-[url('/slider-image.jpg')] bg-center mt-5" />
+            <img src="/slider-image.jpg" alt="Banner ServiHome" className="w-full h-[350px] lg:h-[600px] object-cover mt-5 rounded-lg" />
         </>
     );
 }
